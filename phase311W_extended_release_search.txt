@@ -1,0 +1,98 @@
+PHASE 3.11W: EXTENDED RELEASE ARTIFACT SEARCH REPORT
+======================================================
+1. Exact Search Roots Inspected:
+ - /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout
+ - /Volumes/DevelopmentSSD/Android/Projects/GitHub
+ - /Users/mohammadasifzafar/Downloads
+ - /Users/mohammad-asif-zafar/Documents
+ - /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/release
+ - /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/assets_backup
+
+2. Candidate AAB Paths & Hashes:
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/androidApp/build/intermediates/intermediary_bundle/debug/packageDebugBundle/intermediary-bundle.aab
+   Size: 244.40 MB (256,269,718 bytes)
+   Last Modified: Wed Nov 25 01:17:45 2026
+   SHA-256: d34dd9bb46bec9d686cb5d5b3680bff4dfe3ea8a2ae49986062090bb14bae923
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/androidApp/build/outputs/bundle/debug/androidApp-debug.aab
+   Size: 217.05 MB (227,592,611 bytes)
+   Last Modified: Wed Nov 25 01:17:47 2026
+   SHA-256: 21a85889bfddb07646dc837c4633be49bc36eb0f1f3b8bc10fc9fa7688160f90
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/ProjectTracker/androidApp/build/intermediates/intermediary_bundle/release/packageReleaseBundle/intermediary-bundle.aab
+   Size: 52.12 MB (54,650,350 bytes)
+   Last Modified: Fri Nov 13 22:58:41 2026
+   SHA-256: e055c6202dc6f3e04eba9160dfba70c8795f230c6a02fb36a244df5cc7a8bbb4
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/Ramadan-Kareem-2026/app/release/app-release_v3.aab
+   Size: 17.83 MB (18,700,750 bytes)
+   Last Modified: Sat Nov 14 11:18:00 2026
+   SHA-256: ea7b8d99cf5b07f71a6f4d5f89d6141917ea5c338c8a6dc825f0e9be60774923
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/Ramadan-Kareem-2026/app/build/intermediates/intermediary_bundle/release/shrinkBundleReleaseResources/intermediary-bundle.aab
+   Size: 78.14 MB (81,940,370 bytes)
+   Last Modified: Fri Nov 13 09:36:27 2026
+   SHA-256: f406b21b9fb2e79678bb7aad68d460c6aefa88b41ec636ec50e12b7d30aa28c2
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/Ramadan-Kareem-2026/app/build/intermediates/intermediary_bundle/release/packageReleaseBundle/intermediary-bundle.aab
+   Size: 79.17 MB (83,011,046 bytes)
+   Last Modified: Fri Nov 13 09:36:25 2026
+   SHA-256: ac83b63600480da6b0a1ebf82b0053cda917f249daff46ef6ee847b4e318f440
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/SolatNadi/androidApp/build/intermediates/intermediary_bundle/release/packageReleaseBundle/intermediary-bundle.aab
+   Size: 99.03 MB (103,838,643 bytes)
+   Last Modified: Thu Nov 12 23:09:54 2026
+   SHA-256: c675780d4329467709fd542760cdaa10bfec54185b4ee5c6bdec555758bdbcbe
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/androidApp/build/intermediates/intermediary_bundle/debug/packageDebugBundle/intermediary-bundle.aab
+   Size: 244.40 MB (256,269,718 bytes)
+   Last Modified: Wed Nov 25 01:17:45 2026
+   SHA-256: d34dd9bb46bec9d686cb5d5b3680bff4dfe3ea8a2ae49986062090bb14bae923
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/androidApp/build/outputs/bundle/debug/androidApp-debug.aab
+   Size: 217.05 MB (227,592,611 bytes)
+   Last Modified: Wed Nov 25 01:17:47 2026
+   SHA-256: 21a85889bfddb07646dc837c4633be49bc36eb0f1f3b8bc10fc9fa7688160f90
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/Sproutelle/androidApp/build/intermediates/intermediary_bundle/release/packageReleaseBundle/intermediary-bundle.aab
+   Size: 78.91 MB (82,746,270 bytes)
+   Last Modified: Mon Nov  9 00:09:39 2026
+   SHA-256: bd402531ee7b771cc0863ef259ad7fddb2bcb88b7aa3a68b218d8740b7c8618d
+   Historical Match (11cc8a...): False
+
+ - Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/Sproutelle/androidApp/build/outputs/bundle/release/androidApp-release.aab
+   Size: 41.04 MB (43,032,072 bytes)
+   Last Modified: Mon Nov  9 00:09:40 2026
+   SHA-256: f29468572860a6a00f99732c2e4c42d85e5bcfe384274bd091b9d48fd463b74e
+   Historical Match (11cc8a...): False
+
+ - Path: /Users/mohammadasifzafar/Downloads/LittleSprout-1.0.7.aab
+   Size: 390.25 MB (409,209,064 bytes)
+   Last Modified: Sat Oct 24 08:39:57 2026
+   SHA-256: 66d41dfdbc89b456c73f0fb3d7b033c3dfe171233a8b79b2070cd23a574a958e
+   Historical Match (11cc8a...): False
+
+ - Path: /Users/mohammadasifzafar/Downloads/LittleSprout-1.0.8.aab
+   Size: 390.41 MB (409,371,886 bytes)
+   Last Modified: Sun Nov  1 22:43:46 2026
+   SHA-256: 43bbfe6880d653defd25797ad79c1cc6eb206ce2657af5856e5c5526d1b59c95
+   Historical Match (11cc8a...): False
+
+3. Discovered ZIP Archives Containing AABs:
+ - Archive: /Users/mohammadasifzafar/Downloads/New Folder With Items/BabyCareConnect-Android-9.zip | Contained AABs: ['androidApp-release.aab']
+ - Archive: /Users/mohammadasifzafar/Downloads/New Folder With Items/LittleSprout-1.0.6.zip | Contained AABs: ['LittleSprout-1.0.6.aab']
+
+4. Inaccessible Locations:
+ - None.
+
+Historical release artifact not located in the inspected local locations.

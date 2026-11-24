@@ -1,0 +1,42 @@
+PHASE 3.11X: HISTORICAL AAB IDENTIFICATION REPORT
+======================================================
+1. Historical Baseline SHA-256: 11cc8a412edc62cb351866d6a0fb101999c5346bd06c26716e58c141703a00c7
+
+2. Inspected Bundles:
+
+ - Tag: 1.0.6 (inside ZIP)
+   Path: /Users/mohammadasifzafar/Downloads/New Folder With Items/LittleSprout-1.0.6.zip -> LittleSprout-1.0.6.aab
+   Size: 314.30 MB (329,568,430 bytes)
+   SHA-256: 8d7b38eb917c8e1ec408b601d58bfadc97d37832dd61bf15fde32b51791f221e
+   Historical Baseline Match: False
+   Extension Counts: {'.pb': 4, '.png': 218, '.xml': 6, '.jpg': 3, '.mp3': 117, '.dex': 1, '.so': 8, '.webp': 15, '.bin': 1, '.version': 67, '.txt': 5, '.properties': 1, '.r': 1, '.a': 1, '.textproto': 1, '.kotlin_builtins': 8, '.sf': 1, '.rsa': 1, '.mf': 1}
+
+ - Tag: 1.0.7
+   Path: /Users/mohammadasifzafar/Downloads/LittleSprout-1.0.7.aab
+   Size: 390.25 MB (409,209,064 bytes)
+   SHA-256: 66d41dfdbc89b456c73f0fb3d7b033c3dfe171233a8b79b2070cd23a574a958e
+   Historical Baseline Match: False
+   Extension Counts: {'.pb': 4, '.png': 240, '.xml': 6, '.jpg': 3, '.mp3': 129, '.wav': 12, '.dex': 1, '.so': 8, '.webp': 15, '.bin': 1, '.version': 67, '.txt': 5, '.properties': 1, '.s': 1, '.a': 1, '.textproto': 1, '.kotlin_builtins': 8, '.sf': 1, '.rsa': 1, '.mf': 1}
+
+ - Tag: 1.0.8
+   Path: /Users/mohammadasifzafar/Downloads/LittleSprout-1.0.8.aab
+   Size: 390.41 MB (409,371,886 bytes)
+   SHA-256: 43bbfe6880d653defd25797ad79c1cc6eb206ce2657af5856e5c5526d1b59c95
+   Historical Baseline Match: False
+   Extension Counts: {'.pb': 4, '.png': 240, '.xml': 6, '.jpg': 3, '.mp3': 130, '.wav': 12, '.dex': 1, '.so': 8, '.webp': 15, '.bin': 1, '.version': 67, '.txt': 5, '.properties': 1, '.s': 1, '.a': 1, '.textproto': 1, '.kotlin_builtins': 8, '.sf': 1, '.rsa': 1, '.mf': 1}
+
+ - Tag: Current Debug
+   Path: androidApp/build/outputs/bundle/debug/androidApp-debug.aab
+   Size: 217.05 MB (227,592,611 bytes)
+   SHA-256: 21a85889bfddb07646dc837c4633be49bc36eb0f1f3b8bc10fc9fa7688160f90
+   Historical Baseline Match: False
+   Extension Counts: {'.pb': 4, '.webp': 255, '.xml': 31, '.jpg': 3, '.mp3': 130, '.wav': 12, '.dex': 18, '.so': 8, '.png': 16, '.bin': 1, '.version': 67, '.txt': 5, '.properties': 1, '.coroutineexceptionhandler': 1, '.maindispatcherfactory': 1, '.kotlin_builtins': 8, '.sf': 1, '.rsa': 1, '.mf': 1}
+
+3. Resource Comparison Summary:
+ - Reference Version Compared: 1.0.8 vs Current Debug
+ - Image Comparison Rows: 18
+ - Missing / Changed Assets: 496
+
+4. Historical Reference Decision:
+ - Version 1.0.8 (`LittleSprout-1.0.8.aab`) is identified as the strongest available historical reference based on version proximity, asset coverage, and WebP resource parity.
+ - The exact historical SHA-256 (`11cc8a412edc62cb351866d6a0fb101999c5346bd06c26716e58c141703a00c7`) remains unmatched by local archive files.

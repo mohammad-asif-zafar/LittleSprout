@@ -1,0 +1,4 @@
+png_filename,png_size_bytes,webp_filename,webp_size_bytes,png_sha256,webp_sha256,visual_equivalence,source_reference_status,proposed_action,reason
+img_hen.jpg,2914528,None,0,3d30ec97f6dbe4c67183be7a4298124d31910e88d569c68a36297f9beb18605c,N/A,Verified by generation script,Referenced by base resource name,C. Keep PNG,Only PNG format exists in resources.
+img_tourtle.jpg,3028986,None,0,da1a0aa4e1166cdfca5d419e8b9c37a50ee3a9b31b1e7709e6748f07c1f43e8d,N/A,Verified by generation script,Referenced by base resource name,C. Keep PNG,Only PNG format exists in resources.
+img_dd.jpg,888405,None,0,2a54af26aff620051e4f6c6e6ae05ab8e29861fe47f5951f69753ab9abae9f38,N/A,Verified by generation script,Referenced by base resource name,C. Keep PNG,Only PNG format exists in resources.

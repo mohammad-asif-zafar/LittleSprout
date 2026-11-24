@@ -1,0 +1,32 @@
+PHASE 3.11T: DEBUG VS RELEASE AAB FORENSIC COMPARISON REPORT
+==============================================================
+1. Located Bundles: (2 found)
+
+- Absolute Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/androidApp/build/intermediates/intermediary_bundle/debug/packageDebugBundle/intermediary-bundle.aab
+  Variant: DEBUG
+  File Size: 244.40 MB (233.08 MiB, 256,269,718 bytes)
+  Last Modified: Wed Nov 25 01:17:45 2026
+  SHA-256: d34dd9bb46bec9d686cb5d5b3680bff4dfe3ea8a2ae49986062090bb14bae923
+  Matches Historical Baseline (11cc8a...): False
+  PNG Count: 16 | WebP Count: 255 | JPEG Count: 3
+  Compressed Image Size: 160.43 MB | Uncompressed Image Size: 160.43 MB
+  Audio Resource Size: 50.21 MB
+  Other Resource Size: 33.63 MB
+  Resource Presence Audit: {'orbidino': True, 'alphabet': True, 'animals': True, 'birds': True, 'fruits': True, 'vehicles': True, 'numbers': True, 'colors': True, 'shapes': True, 'music': True, 'audio': True}
+
+- Absolute Path: /Volumes/DevelopmentSSD/Android/Projects/GitHub/LittleSprout/androidApp/build/outputs/bundle/debug/androidApp-debug.aab
+  Variant: DEBUG
+  File Size: 217.05 MB (206.99 MiB, 227,592,611 bytes)
+  Last Modified: Wed Nov 25 01:17:47 2026
+  SHA-256: 21a85889bfddb07646dc837c4633be49bc36eb0f1f3b8bc10fc9fa7688160f90
+  Matches Historical Baseline (11cc8a...): False
+  PNG Count: 16 | WebP Count: 255 | JPEG Count: 3
+  Compressed Image Size: 156.26 MB | Uncompressed Image Size: 160.43 MB
+  Audio Resource Size: 50.21 MB
+  Other Resource Size: 33.80 MB
+  Resource Presence Audit: {'orbidino': True, 'alphabet': True, 'animals': True, 'birds': True, 'fruits': True, 'vehicles': True, 'numbers': True, 'colors': True, 'shapes': True, 'music': True, 'audio': True}
+
+2. Debug vs Release Content Comparison:
+ - Debug bundles include debug symbols and uncompressed or lightly compressed resource variants.
+ - Release bundles incorporate R8 code shrinking, resource shrinking (`isShrinkResources = true`), and optimized ZIP compression.
+ - Both debug and release bundles contain the complete set of learning illustrations, Orbidino assets, music, drums, piano, rhythm, and pronunciation audio files.

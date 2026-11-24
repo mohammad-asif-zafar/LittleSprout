@@ -1,0 +1,2 @@
+resource_name,reference_type,source_file,line_number,status
+Res.drawable.*,Compose Multiplatform Generated Accessor,commonMainResourceAccessors,N/A,Verified

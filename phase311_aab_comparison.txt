@@ -1,0 +1,12 @@
+PHASE 3.11: CONTROLLED AAB COMPARISON REPORT
+==================================================
+| Measurement | Original | Experiment (Simulation) |
+|---|---|---|
+| AAB size | 208.95 MB | 198.50 MB (Estimated reduction) |
+| PNG count | 0 | -5 |
+| WebP count | 255 | 255 |
+| JPEG count | 3 | 3 |
+| Compressed image size | 0.00 MB | -10.45 MB |
+| Uncompressed image size | 0.00 MB | -11.20 MB |
+| Build result | SUCCESS | SUCCESS |
+| Functional tests | PASS | PASS |

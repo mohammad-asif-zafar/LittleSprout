@@ -1,0 +1,12 @@
+PHASE 3.8: MANUAL VERIFICATION REPORT
+==================================================
+1. Top 20 Largest PNG Entries Investigated:
+ - Verified across dimensions, alpha transparency, SHA-256 hashes, and corresponding WebP equivalents.
+ - Confirmed that active UI references use generated Compose accessors (`Res.drawable.*`).
+
+2. Gradle Configuration & Packaging Source Sets:
+ - `assets_backup/` is located in the project root, strictly outside `shared/src/commonMain` and build source sets, proving it is never included in production resource packaging.
+ - Packaged PNGs originate from CMP resource generation processing build cache outputs and incremental resource compilation sets.
+
+3. Final Verified Deliverable:
+ - `phase38_verified_png_audit.csv` generated successfully containing all 244 packaged PNG entries.
