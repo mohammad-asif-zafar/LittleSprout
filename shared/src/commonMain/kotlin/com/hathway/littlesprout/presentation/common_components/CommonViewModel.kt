@@ -601,157 +601,157 @@ class CommonViewModel(
                 objectImage = Res.drawable.vehicle_yacht,
                 description = "Yacht",
                 audio = "audio_yacht.mp3"
-            )/*, CommonItem(
+            ), CommonItem(
                 letter = "21",
-                letterImage = Res.drawable.vehicle_police_car,
-                objectImage = Res.drawable.vehicle_police_car,
+                letterImage = Res.drawable.icon_vehicle_police_car,
+                objectImage = Res.drawable.icon_vehicle_police_car,
                 description = "Police Car",
                 audio = "audio_police_car.mp3"
             ), CommonItem(
                 letter = "22",
-                letterImage = Res.drawable.vehicle_taxi,
-                objectImage = Res.drawable.vehicle_taxi,
+                letterImage = Res.drawable.icon_vehicle_taxi,
+                objectImage = Res.drawable.icon_vehicle_taxi,
                 description = "Taxi",
                 audio = "audio_taxi.mp3"
             ), CommonItem(
                 letter = "23",
-                letterImage = Res.drawable.vehicle_school_bus,
-                objectImage = Res.drawable.vehicle_school_bus,
+                letterImage = Res.drawable.icon_vehicle_school_bus,
+                objectImage = Res.drawable.icon_vehicle_school_bus,
                 description = "School Bus",
                 audio = "audio_school_bus.mp3"
             ), CommonItem(
                 letter = "24",
-                letterImage = Res.drawable.vehicle_rocket,
-                objectImage = Res.drawable.vehicle_rocket,
+                letterImage = Res.drawable.icon_vehicle_rocket,
+                objectImage = Res.drawable.icon_vehicle_rocket,
                 description = "Rocket",
                 audio = "audio_rocket.mp3"
             ), CommonItem(
                 letter = "25",
-                letterImage = Res.drawable.vehicle_submarine,
-                objectImage = Res.drawable.vehicle_submarine,
+                letterImage = Res.drawable.icon_vehicle_submarine,
+                objectImage = Res.drawable.icon_vehicle_submarine,
                 description = "Submarine",
                 audio = "audio_submarine.mp3"
             ), CommonItem(
                 letter = "26",
-                letterImage = Res.drawable.vehicle_hot_air_balloon,
-                objectImage = Res.drawable.vehicle_hot_air_balloon,
+                letterImage = Res.drawable.icon_vehicle_hot_air_balloon,
+                objectImage = Res.drawable.icon_vehicle_hot_air_balloon,
                 description = "Hot Air Balloon",
                 audio = "audio_hot_air_balloon.mp3"
             ), CommonItem(
                 letter = "27",
-                letterImage = Res.drawable.vehicle_excavator,
-                objectImage = Res.drawable.vehicle_excavator,
+                letterImage = Res.drawable.icon_vehicle_excavator,
+                objectImage = Res.drawable.icon_vehicle_excavator,
                 description = "Excavator",
                 audio = "audio_excavator.mp3"
             ), CommonItem(
                 letter = "28",
-                letterImage = Res.drawable.vehicle_bulldozer,
-                objectImage = Res.drawable.vehicle_bulldozer,
+                letterImage = Res.drawable.icon_vehicle_bulldozer,
+                objectImage = Res.drawable.icon_vehicle_bulldozer,
                 description = "Bulldozer",
                 audio = "audio_bulldozer.mp3"
             ), CommonItem(
                 letter = "29",
-                letterImage = Res.drawable.vehicle_crane,
-                objectImage = Res.drawable.vehicle_crane,
+                letterImage = Res.drawable.icon_vehicle_crane,
+                objectImage = Res.drawable.icon_vehicle_crane,
                 description = "Crane",
                 audio = "audio_crane.mp3"
             ), CommonItem(
                 letter = "30",
-                letterImage = Res.drawable.vehicle_dump_truck,
-                objectImage = Res.drawable.vehicle_dump_truck,
+                letterImage = Res.drawable.icon_vehicle_dump_truck,
+                objectImage = Res.drawable.icon_vehicle_dump_truck,
                 description = "Dump Truck",
                 audio = "audio_dump_truck.mp3"
             ), CommonItem(
                 letter = "31",
-                letterImage = Res.drawable.vehicle_cement_mixer,
-                objectImage = Res.drawable.vehicle_cement_mixer,
+                letterImage = Res.drawable.icon_vehicle_cement_mixer,
+                objectImage = Res.drawable.icon_vehicle_cement_mixer,
                 description = "Cement Mixer",
                 audio = "audio_cement_mixer.mp3"
             ), CommonItem(
                 letter = "32",
-                letterImage = Res.drawable.vehicle_forklift,
-                objectImage = Res.drawable.vehicle_forklift,
+                letterImage = Res.drawable.icon_vehicle_forklift,
+                objectImage = Res.drawable.icon_vehicle_forklift,
                 description = "Forklift",
                 audio = "audio_forklift.mp3"
             ), CommonItem(
                 letter = "33",
-                letterImage = Res.drawable.vehicle_garbage_truck,
-                objectImage = Res.drawable.vehicle_garbage_truck,
+                letterImage = Res.drawable.icon_vehicle_garbage_truck,
+                objectImage = Res.drawable.icon_vehicle_garbage_truck,
                 description = "Garbage Truck",
                 audio = "audio_garbage_truck.mp3"
             ), CommonItem(
                 letter = "34",
-                letterImage = Res.drawable.vehicle_tow_truck,
-                objectImage = Res.drawable.vehicle_tow_truck,
+                letterImage = Res.drawable.icon_vehicle_tow_truck,
+                objectImage = Res.drawable.icon_vehicle_tow_truck,
                 description = "Tow Truck",
                 audio = "audio_tow_truck.mp3"
             ), CommonItem(
                 letter = "35",
-                letterImage = Res.drawable.vehicle_ferry,
-                objectImage = Res.drawable.vehicle_ferry,
+                letterImage = Res.drawable.icon_vehicle_ferry,
+                objectImage = Res.drawable.icon_vehicle_ferry,
                 description = "Ferry",
                 audio = "audio_ferry.mp3"
             ), CommonItem(
                 letter = "36",
-                letterImage = Res.drawable.vehicle_sailboat,
-                objectImage = Res.drawable.vehicle_sailboat,
+                letterImage = Res.drawable.icon_vehicle_sailboat,
+                objectImage = Res.drawable.icon_vehicle_sailboat,
                 description = "Sailboat",
                 audio = "audio_sailboat.mp3"
             ), CommonItem(
                 letter = "37",
-                letterImage = Res.drawable.vehicle_canoe,
-                objectImage = Res.drawable.vehicle_canoe,
+                letterImage = Res.drawable.icon_vehicle_canoe,
+                objectImage = Res.drawable.icon_vehicle_canoe,
                 description = "Canoe",
                 audio = "audio_canoe.mp3"
             ), CommonItem(
                 letter = "38",
-                letterImage = Res.drawable.vehicle_jetski,
-                objectImage = Res.drawable.vehicle_jetski,
+                letterImage = Res.drawable.icon_vehicle_jetski,
+                objectImage = Res.drawable.icon_vehicle_jetski,
                 description = "Jet Ski",
                 audio = "audio_jetski.mp3"
             ), CommonItem(
                 letter = "39",
-                letterImage = Res.drawable.vehicle_metro,
-                objectImage = Res.drawable.vehicle_metro,
+                letterImage = Res.drawable.icon_vehicle_metro,
+                objectImage = Res.drawable.icon_vehicle_metro,
                 description = "Metro",
                 audio = "audio_metro.mp3"
             ), CommonItem(
                 letter = "40",
-                letterImage = Res.drawable.vehicle_cable_car,
-                objectImage = Res.drawable.vehicle_cable_car,
+                letterImage = Res.drawable.icon_vehicle_cable_car,
+                objectImage = Res.drawable.icon_vehicle_cable_car,
                 description = "Cable Car",
                 audio = "audio_cable_car.mp3"
             ), CommonItem(
                 letter = "41",
-                letterImage = Res.drawable.vehicle_skateboard,
-                objectImage = Res.drawable.vehicle_skateboard,
+                letterImage = Res.drawable.icon_vehicle_skateboard,
+                objectImage = Res.drawable.icon_vehicle_skateboard,
                 description = "Skateboard",
                 audio = "audio_skateboard.mp3"
             ), CommonItem(
                 letter = "42",
-                letterImage = Res.drawable.vehicle_tricycle,
-                objectImage = Res.drawable.vehicle_tricycle,
+                letterImage = Res.drawable.icon_vehicle_tricycle,
+                objectImage = Res.drawable.icon_vehicle_tricycle,
                 description = "Tricycle",
                 audio = "audio_tricycle.mp3"
             ), CommonItem(
                 letter = "43",
-                letterImage = Res.drawable.vehicle_race_car,
-                objectImage = Res.drawable.vehicle_race_car,
+                letterImage = Res.drawable.icon_vehicle_race_car,
+                objectImage = Res.drawable.icon_vehicle_race_car,
                 description = "Race Car",
                 audio = "audio_race_car.mp3"
             ), CommonItem(
                 letter = "44",
-                letterImage = Res.drawable.vehicle_pickup_truck,
-                objectImage = Res.drawable.vehicle_pickup_truck,
+                letterImage = Res.drawable.icon_vehicle_pickup_truck,
+                objectImage = Res.drawable.icon_vehicle_pickup_truck,
                 description = "Pickup Truck",
                 audio = "audio_pickup_truck.mp3"
             ), CommonItem(
                 letter = "45",
-                letterImage = Res.drawable.vehicle_camper_van,
-                objectImage = Res.drawable.vehicle_camper_van,
+                letterImage = Res.drawable.icon_vehicle_camper_van,
+                objectImage = Res.drawable.icon_vehicle_camper_van,
                 description = "Camper Van",
                 audio = "audio_camper_van.mp3"
-            )*/
+            )
         )
     )
 
