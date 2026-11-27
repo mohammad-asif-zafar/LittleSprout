@@ -11,19 +11,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -54,7 +42,6 @@ import com.hathway.littlesprout.domain.model.NumberItem
 import littlesprout.shared.generated.resources.Res
 import littlesprout.shared.generated.resources.icon_home
 import littlesprout.shared.generated.resources.icon_repeat
-import littlesprout.shared.generated.resources.icon_speaker
 import littlesprout.shared.generated.resources.img_back_button
 import littlesprout.shared.generated.resources.img_hand_two
 import littlesprout.shared.generated.resources.img_number_item
@@ -77,71 +64,221 @@ fun NumberDetailContent(
 ) {
     var swipeOffset by remember { mutableStateOf(0f) }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val isLandscape = maxWidth > maxHeight
+        val isTablet = minOf(maxWidth, maxHeight) >= 600.dp
+
+        // Adaptive sizing tokens
+        val outerPadding = if (isTablet) 24.dp else 16.dp
+        val topButtonSize = if (isTablet) 68.dp else 56.dp
+        val navButtonSize = if (isTablet) 84.dp else 64.dp
+        val cardAudioButtonSize = if (isTablet) 68.dp else 54.dp
+        val cardCornerRadius = if (isTablet) 36.dp else 28.dp
+        val cardMaxWidth = when {
+            isLandscape && isTablet -> 920.dp
+            isLandscape -> 680.dp
+            isTablet -> 620.dp
+            else -> maxWidth
+        }
+
         // Background Image
         Image(
             painter = painterResource(Res.drawable.img_number_item),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds
+            contentScale = ContentScale.Crop
         )
 
-        // Content
-        Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+        // Main Layout
+        Column(
+            modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(
+                horizontal = outerPadding, vertical = if (isLandscape) 10.dp else outerPadding
+            ), horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             // Top Bar
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Back Button
                 Image(
                     painter = painterResource(Res.drawable.img_back_button),
                     contentDescription = "Back",
-                    modifier = Modifier.size(56.dp).clickable { onBackClick() })
+                    modifier = Modifier.size(topButtonSize).clickable { onBackClick() })
 
-                // Home Button (Top Right Corner of the Screen)
                 Image(
                     painter = painterResource(Res.drawable.icon_home),
                     contentDescription = "Home",
-                    modifier = Modifier.size(56.dp).clickable { onHomeClick() })
+                    modifier = Modifier.size(topButtonSize).clickable { onHomeClick() })
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(if (isLandscape) 8.dp else 12.dp))
 
             // Main White Card Container with Swipe Support
             Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .clip(RoundedCornerShape(40.dp))
-                    .background(Color.White.copy(alpha = 0.9f))
-                    .pointerInput(currentItem) {
-                        detectHorizontalDragGestures(
-                            onDragEnd = {
-                                if (swipeOffset > 150f && selectedIndex > 0) {
-                                    onPreviousClick()
-                                } else if (swipeOffset < -150f) {
-                                    onNextClick()
-                                }
-                                swipeOffset = 0f
-                            },
-                            onHorizontalDrag = { change, dragAmount ->
-                                change.consume()
-                                swipeOffset += dragAmount
+                modifier = Modifier.weight(1f).widthIn(max = cardMaxWidth).fillMaxWidth()
+                    .clip(RoundedCornerShape(cardCornerRadius))
+                    .background(Color.White.copy(alpha = 0.92f)).pointerInput(currentItem) {
+                        detectHorizontalDragGestures(onDragEnd = {
+                            if (swipeOffset > 150f && selectedIndex > 0) {
+                                onPreviousClick()
+                            } else if (swipeOffset < -150f) {
+                                onNextClick()
                             }
-                        )
+                            swipeOffset = 0f
+                        }, onHorizontalDrag = { change, dragAmount ->
+                            change.consume()
+                            swipeOffset += dragAmount
+                        })
+                    }) {
+                // Core Card Content Layout with Toddler Animations
+                AnimatedContent(
+                    targetState = currentItem, transitionSpec = {
+                        (fadeIn(animationSpec = tween(400)) + scaleIn(
+                            initialScale = 0.88f, animationSpec = tween(400)
+                        )) togetherWith (fadeOut(animationSpec = tween(300)) + scaleOut(
+                            targetScale = 0.95f, animationSpec = tween(300)
+                        ))
+                    }, modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+                ) { targetItem ->
+                    val infiniteTransition = rememberInfiniteTransition(label = "DetailAnimations")
+
+                    val numberYOffset by infiniteTransition.animateFloat(
+                        initialValue = -8f, targetValue = 8f, animationSpec = infiniteRepeatable(
+                            animation = tween(900, easing = FastOutSlowInEasing),
+                            repeatMode = RepeatMode.Reverse
+                        ), label = "NumberBounce"
+                    )
+
+                    val handScale by infiniteTransition.animateFloat(
+                        initialValue = 0.95f,
+                        targetValue = 1.05f,
+                        animationSpec = infiniteRepeatable(
+                            animation = tween(750, easing = FastOutSlowInEasing),
+                            repeatMode = RepeatMode.Reverse
+                        ),
+                        label = "HandScale"
+                    )
+
+                    val sparkleScale by infiniteTransition.animateFloat(
+                        initialValue = 0.8f, targetValue = 1.2f, animationSpec = infiniteRepeatable(
+                            animation = tween(600, easing = FastOutSlowInEasing),
+                            repeatMode = RepeatMode.Reverse
+                        ), label = "SparkleScale"
+                    )
+
+                    val annotatedString = buildAnnotatedString {
+                        withStyle(
+                            style = SpanStyle(
+                                color = Color(0xFFFF5252), fontWeight = FontWeight.Bold
+                            )
+                        ) {
+                            append(targetItem.name)
+                        }
+                        withStyle(
+                            style = SpanStyle(
+                                color = Color(0xFF1565C0), fontWeight = FontWeight.Bold
+                            )
+                        ) {
+                            append(" finger")
+                            if (targetItem.value != 1) append("s")
+                        }
                     }
-            ) {
-                // FIXED: Speaker Icon with dynamic Canvas red slash logic on top layer
+
+                    Box(
+                        modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+                    ) {
+                        // Decorative Sparkles positioned clear of the TopEnd audio button
+                        Text(
+                            text = "✨",
+                            fontSize = if (isTablet) 32.sp else 24.sp,
+                            modifier = Modifier.align(Alignment.TopStart)
+                                .padding(start = 20.dp, top = 16.dp).scale(sparkleScale)
+                        )
+                        Text(
+                            text = "⭐",
+
+
+                            fontSize = if (isTablet) 34.sp else 26.sp,
+                            modifier = Modifier.align(Alignment.BottomStart)
+                                .padding(start = 20.dp, bottom = 16.dp).scale(sparkleScale)
+                        )
+                        if (isLandscape) {
+// Landscape: Side-by-side layout with large counting fingers graphic
+                            Row(
+                                modifier = Modifier.fillMaxSize().padding(
+                                    start = if (isTablet) 32.dp else 24.dp,
+                                    end = if (isTablet) 76.dp else 64.dp,
+                                    top = 12.dp,
+                                    bottom = 12.dp
+                                ),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(0.85f).fillMaxHeight(),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Image(
+                                        painter = painterResource(targetItem.gridImage),
+                                        contentDescription = targetItem.name,
+                                        modifier = Modifier.size(if (isTablet) 160.dp else 104.dp)
+                                            .offset(y = numberYOffset.dp),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                    Spacer(modifier = Modifier.height(if (isTablet) 20.dp else 10.dp))
+                                    Text(
+                                        text = annotatedString,
+                                        fontSize = if (isTablet) 34.sp else 24.sp
+                                    )
+                                }
+                                Image(
+                                    painter = painterResource(targetItem.detailImage),
+                                    contentDescription = targetItem.fingerText,
+                                    modifier = Modifier.weight(1.35f).fillMaxHeight(0.90f)
+                                        .scale(handScale),
+                                    contentScale = ContentScale.Fit
+                                )
+                            }
+                        } else {
+// Portrait: Vertical layout with expanded center counting fingers graphic
+                            Column(
+                                modifier = Modifier.fillMaxSize().padding(
+                                    horizontal = if (isTablet) 28.dp else 16.dp,
+                                    vertical = if (isTablet) 24.dp else 16.dp
+                                ),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(if (isTablet) 16.dp else 8.dp)
+                            ) {
+                                Image(
+                                    painter = painterResource(targetItem.gridImage),
+                                    contentDescription = targetItem.name,
+                                    modifier = Modifier.size(if (isTablet) 150.dp else 104.dp)
+                                        .offset(y = numberYOffset.dp),
+                                    contentScale = ContentScale.Fit
+                                )
+                                Image(
+                                    painter = painterResource(targetItem.detailImage),
+                                    contentDescription = targetItem.fingerText,
+                                    modifier = Modifier.weight(1f).fillMaxWidth()
+                                        .padding(horizontal = 8.dp).scale(handScale),
+                                    contentScale = ContentScale.Fit
+                                )
+                                Text(
+                                    text = annotatedString,
+                                    fontSize = if (isTablet) 36.sp else 26.sp,
+                                    modifier = Modifier.padding(bottom = 4.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+// Audio / Repeat Button (Top Right of Card)
                 Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(20.dp)
-                        .size(64.dp)
-                        .clickable { onPlaySoundClick() }
-                        .drawWithContent {
+                    modifier = Modifier.align(Alignment.TopEnd)
+                        .padding(if (isTablet) 20.dp else 14.dp).size(cardAudioButtonSize)
+                        .clickable { onPlaySoundClick() }.drawWithContent {
                             drawContent()
                             if (!isPlaying) {
                                 drawLine(
@@ -152,8 +289,7 @@ fun NumberDetailContent(
                                     cap = StrokeCap.Round
                                 )
                             }
-                        },
-                    contentAlignment = Alignment.Center
+                        }, contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(Res.drawable.icon_repeat),
@@ -161,213 +297,141 @@ fun NumberDetailContent(
                         modifier = Modifier.fillMaxSize()
                     )
                 }
-
-                // Core Card Content Layout with Toddler Animations
-                AnimatedContent(
-                    targetState = currentItem,
-                    transitionSpec = {
-                        (fadeIn(animationSpec = tween(400)) + scaleIn(
-                            initialScale = 0.88f, animationSpec = tween(400)
-                        )) togetherWith (fadeOut(animationSpec = tween(300)) + scaleOut(
-                            targetScale = 0.95f, animationSpec = tween(300)
-                        ))
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) { targetItem ->
-                    val infiniteTransition = rememberInfiniteTransition(label = "DetailAnimations")
-
-                    val numberYOffset by infiniteTransition.animateFloat(
-                        initialValue = -8f,
-                        targetValue = 8f,
-                        animationSpec = infiniteRepeatable(
-                            animation = tween(900, easing = FastOutSlowInEasing),
-                            repeatMode = RepeatMode.Reverse
-                        ),
-                        label = "NumberBounce"
-                    )
-
-                    val handScale by infiniteTransition.animateFloat(
-                        initialValue = 0.94f,
-                        targetValue = 1.06f,
-                        animationSpec = infiniteRepeatable(
-                            animation = tween(750, easing = FastOutSlowInEasing),
-                            repeatMode = RepeatMode.Reverse
-                        ),
-                        label = "HandScale"
-                    )
-
-                    val sparkleScale by infiniteTransition.animateFloat(
-                        initialValue = 0.8f,
-                        targetValue = 1.2f,
-                        animationSpec = infiniteRepeatable(
-                            animation = tween(600, easing = FastOutSlowInEasing),
-                            repeatMode = RepeatMode.Reverse
-                        ),
-                        label = "SparkleScale"
-                    )
-
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        // Floating Decorative Sparkles for Toddlers
-                        Text(
-                            text = "✨",
-                            fontSize = 28.sp,
-                            modifier = Modifier
-                                .align(Alignment.TopStart)
-                                .padding(start = 24.dp, top = 20.dp)
-                                .scale(sparkleScale)
-                        )
-                        Text(
-                            text = "⭐",
-                            fontSize = 32.sp,
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(end = 28.dp, top = 24.dp)
-                                .scale(sparkleScale)
-                        )
-
-                        Column(
-                            modifier = Modifier.fillMaxSize().padding(16.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            // 3D Bouncy Number Card
-                            Image(
-                                painter = painterResource(targetItem.gridImage),
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(140.dp)
-                                    .offset(y = numberYOffset.dp),
-                                contentScale = ContentScale.Fit
-                            )
-
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            // Animated Hand / Counting Fingers Icon
-                            Image(
-                                painter = painterResource(targetItem.detailImage),
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(180.dp)
-                                    .scale(handScale),
-                                contentScale = ContentScale.Fit
-                            )
-
-                            Spacer(modifier = Modifier.height(24.dp))
-
-                            // Descriptive Text
-                            val annotatedString = buildAnnotatedString {
-                                withStyle(
-                                    style = SpanStyle(
-                                        color = Color(0xFFFF5252), fontWeight = FontWeight.Bold
-                                    )
-                                ) {
-                                    append(targetItem.name)
-                                }
-                                withStyle(
-                                    style = SpanStyle(
-                                        color = Color(0xFF1565C0), fontWeight = FontWeight.Bold
-                                    )
-                                ) {
-                                    append(" finger")
-                                    if (targetItem.value != 1) append("s")
-                                }
-                            }
-                            Text(text = annotatedString, fontSize = 28.sp)
-                        }
-                    }
-                }
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Bottom Navigation and Badge Row (Outside the card)
+            Spacer(modifier = Modifier.height(if (isLandscape) 8.dp else 14.dp))
+// Bottom Navigation and Badge Row
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                modifier = Modifier.widthIn(max = cardMaxWidth).fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Left Arrow
+// Left Arrow
                 if (selectedIndex > 0) {
                     Image(
                         painter = painterResource(Res.drawable.img_sweep_left),
                         contentDescription = "Previous",
-                        modifier = Modifier.size(72.dp).clickable { onPreviousClick() })
+                        modifier = Modifier.size(navButtonSize).clickable { onPreviousClick() })
                 } else {
-                    Spacer(modifier = Modifier.size(72.dp))
+                    Spacer(modifier = Modifier.size(navButtonSize))
                 }
-
-                // Center Bottom Badge
+// Center Bottom Badge
                 val badgeStarScale by rememberInfiniteTransition(label = "BadgeStar").animateFloat(
-                    initialValue = 0.9f,
-                    targetValue = 1.2f,
-                    animationSpec = infiniteRepeatable(
+                    initialValue = 0.9f, targetValue = 1.2f, animationSpec = infiniteRepeatable(
                         animation = tween(700, easing = FastOutSlowInEasing),
                         repeatMode = RepeatMode.Reverse
-                    ),
-                    label = "StarScale"
+                    ), label = "StarScale"
                 )
-
                 Surface(
-                    modifier = Modifier.height(56.dp),
-                    shape = RoundedCornerShape(28.dp),
+                    modifier = Modifier.height(if (isTablet) 64.dp else 52.dp),
+                    shape = RoundedCornerShape(32.dp),
                     color = Color.White,
                     shadowElevation = 4.dp
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 24.dp),
+                        modifier = Modifier.padding(horizontal = if (isTablet) 28.dp else 18.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = "Great job!",
-                            fontSize = 20.sp,
+                            fontSize = if (isTablet) 24.sp else 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF1E88E5)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "⭐",
-                            fontSize = 24.sp,
+                            fontSize = if (isTablet) 26.sp else 20.sp,
                             modifier = Modifier.scale(badgeStarScale)
                         )
                     }
                 }
-
-                // Right Arrow
+// Right Arrow
                 Image(
                     painter = painterResource(Res.drawable.img_sweep_right),
                     contentDescription = "Next",
-                    modifier = Modifier.size(72.dp).clickable { onNextClick() })
+                    modifier = Modifier.size(navButtonSize).clickable { onNextClick() })
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
 
+private val previewMockNumberItem = NumberItem(
+    value = 2,
+    name = "Two",
+    gridImage = Res.drawable.img_two,
+    detailImage = Res.drawable.img_hand_two,
+    fingerText = "Two fingers",
+    soundRes = "audio_two.mp3"
+)
 
-// 3. THE PREVIEW FUNCTION
-@Preview
+@Preview(
+    name = "1. Phone Portrait", widthDp = 360, heightDp = 800, showBackground = true
+)
 @Composable
-fun NumberDetailScreenPreview() {
+fun NumberDetailPhonePortraitPreview() {
     MaterialTheme {
-        // Static layout mockup item mapping Number 2 ("Two") to simulate a middle state index
-        val mockNumberItem = NumberItem(
-            value = 2,
-            name = "Two",
-            gridImage = Res.drawable.img_two,
-            detailImage = Res.drawable.img_hand_two,
-            fingerText = "Two fingers",
-            soundRes = "audio_two.mp3",
-        )
         NumberDetailContent(
-            currentItem = mockNumberItem,
-            selectedIndex = 1, // Activates both previous and next sweep graphic icons
+            currentItem = previewMockNumberItem,
+            selectedIndex = 1,
             totalItemsCount = 10,
             isPlaying = false,
+            onBackClick = {},
+            onHomeClick = {},
+            onPreviousClick = {},
+            onNextClick = {},
+            onPlaySoundClick = {})
+    }
+}
+
+@Preview(
+    name = "2. Phone Landscape", widthDp = 800, heightDp = 360, showBackground = true
+)
+@Composable
+fun NumberDetailPhoneLandscapePreview() {
+    MaterialTheme {
+        NumberDetailContent(
+            currentItem = previewMockNumberItem,
+            selectedIndex = 1,
+            totalItemsCount = 10,
+            isPlaying = true,
+            onBackClick = {},
+            onHomeClick = {},
+            onPreviousClick = {},
+            onNextClick = {},
+            onPlaySoundClick = {})
+    }
+}
+
+@Preview(
+    name = "3. Tablet Portrait", widthDp = 800, heightDp = 1280, showBackground = true
+)
+@Composable
+fun NumberDetailTabletPortraitPreview() {
+    MaterialTheme {
+        NumberDetailContent(
+            currentItem = previewMockNumberItem,
+            selectedIndex = 1,
+            totalItemsCount = 10,
+            isPlaying = false,
+            onBackClick = {},
+            onHomeClick = {},
+            onPreviousClick = {},
+            onNextClick = {},
+            onPlaySoundClick = {})
+    }
+}
+
+@Preview(
+    name = "4. Tablet Landscape", widthDp = 1280, heightDp = 800, showBackground = true
+)
+@Composable
+fun NumberDetailTabletLandscapePreview() {
+    MaterialTheme {
+        NumberDetailContent(
+            currentItem = previewMockNumberItem,
+            selectedIndex = 1,
+            totalItemsCount = 10,
+            isPlaying = true,
             onBackClick = {},
             onHomeClick = {},
             onPreviousClick = {},
