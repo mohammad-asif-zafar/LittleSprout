@@ -166,6 +166,8 @@ fun App(appContainer: AppContainer? = null) {
                     is Screen.BodyParts -> currentScreen = Screen.Main
                     is Screen.Professionals -> currentScreen = Screen.Main
                     is Screen.Dinosaurs -> currentScreen = Screen.Main
+                    is Screen.Support -> currentScreen = Screen.ForParents
+                    is Screen.SupportCheckout -> currentScreen = Screen.Support
                     is Screen.Onboarding -> currentScreen = Screen.Main
                     else -> {}
                 }
@@ -296,7 +298,8 @@ fun App(appContainer: AppContainer? = null) {
                             onContactDeveloperClick = { currentScreen = Screen.ContactDeveloper },
                             onWebsiteClick = { launcher.openUrl(Constants.WEBSITE_URL) },
                             onSettingsClick = { currentScreen = Screen.Settings },
-                            onAppInformationClick = { currentScreen = Screen.AppInformation })
+                            onAppInformationClick = { currentScreen = Screen.AppInformation },
+                            onSupportClick = { currentScreen = Screen.Support })
                     }
 
                     is Screen.PrivacySafety -> {
@@ -307,6 +310,14 @@ fun App(appContainer: AppContainer? = null) {
 
                     is Screen.PrivacyPolicy -> {
                         PrivacyPolicyScreen(onBackClick = { currentScreen = Screen.PrivacySafety })
+                    }
+
+                    is Screen.Support -> {
+                        val launcher = getLinkLauncher()
+                        SupportScreen(
+                            onBackClick = { currentScreen = Screen.ForParents },
+                            onSupportClick = { launcher.openUrl(Constants.WEBSITE_URL) }
+                        )
                     }
 
                     is Screen.ContentCredits -> {

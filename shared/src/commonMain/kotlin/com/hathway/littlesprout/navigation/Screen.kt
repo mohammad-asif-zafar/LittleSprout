@@ -20,6 +20,8 @@ sealed class Screen {
     object BodyParts : Screen()
     object Professionals : Screen()
     object Dinosaurs : Screen()
+    object Support : Screen()
+    object SupportCheckout : Screen()
     object SongList : Screen()
     data class MusicPlayer(val song: com.hathway.littlesprout.domain.model.SongItem) : Screen()
 
