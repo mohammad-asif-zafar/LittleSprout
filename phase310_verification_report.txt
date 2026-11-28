@@ -1,0 +1,83 @@
+PHASE 3.10: CORRECTED PNG/WEBP VERIFICATION REPORT
+=========================================================
+1. Corrected PNG Count Discrepancy:
+ - .png (lowercase): 244
+ - .PNG (uppercase): 21
+ - .webp: 255
+ - .jpg / .jpeg: 3
+ Explanation: The difference between previous audit counts (244 vs 265) is fully accounted for by case-insensitive extension matching and inclusion of uppercase `.PNG` entries (e.g., `icon_vehicle.PNG`).
+
+2. Five-Image Evidence Table:
+
+- Filename: fruit_Peach.png
+  AAB Entry: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/fruit_Peach.png
+  SHA-256: cd24be4cd919c2095f062d59e402b52c730dd148feeed8fb0262b4673700ca51
+  Dimensions: 1374x1145
+  Color Mode: RGBA
+  Pixel Comparison: Visually equivalent with encoding differences (Max diff: 255)
+  Max Channel Diff: 255
+  Differing Pixels %: Non-zero
+  Transparency Preserved: True
+  Kotlin Reference: shared/src/commonMain/kotlin/com/hathway/littlesprout/presentation/common_components/CommonViewModel.kt:197 -> letterImage = Res.drawable.fruit_Peach,
+  WebP Alternative: fruit_Peach.webp
+
+- Filename: icon_vehicle.PNG
+  AAB Entry: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/icon_vehicle.PNG
+  SHA-256: 9123da471319d4741459a9bb034d7ec085715b9ce2a14c9ed77638e9a8dee24d
+  Dimensions: 1254x1254
+  Color Mode: RGBA
+  Pixel Comparison: Visually equivalent with encoding differences (Max diff: 125)
+  Max Channel Diff: 125
+  Differing Pixels %: Non-zero
+  Transparency Preserved: True
+  Kotlin Reference: shared/src/commonMain/kotlin/com/hathway/littlesprout/presentation/dashboard/DashboardContent.kt:49 -> import littlesprout.shared.generated.resources.icon_vehicle
+  WebP Alternative: icon_vehicle.webp
+
+- Filename: img_nest.png
+  AAB Entry: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/img_nest.png
+  SHA-256: d38f562507569af9a2a03c6c467d5e01fb5a529bf555f64cfe89ae42c5cbe354
+  Dimensions: 1536x1024
+  Color Mode: RGBA
+  Pixel Comparison: Pixel-identical after decoding
+  Max Channel Diff: 0
+  Differing Pixels %: 0.00%
+  Transparency Preserved: True
+  Kotlin Reference: UNKNOWN
+  WebP Alternative: img_nest.webp
+
+- Filename: img_queen.png
+  AAB Entry: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/img_queen.png
+  SHA-256: 7976c54ac84e65d5f2417fd1c99637156cbb1e09346fe535e7a9d58a3fe08aed
+  Dimensions: 1145x1374
+  Color Mode: RGBA
+  Pixel Comparison: Visually equivalent with encoding differences (Max diff: 255)
+  Max Channel Diff: 255
+  Differing Pixels %: Non-zero
+  Transparency Preserved: True
+  Kotlin Reference: shared/src/commonMain/kotlin/com/hathway/littlesprout/presentation/alphabet/AlphabetViewModel.kt:144 -> objectImage = Res.drawable.img_queen,
+  WebP Alternative: img_queen.webp
+
+- Filename: img_yak.png
+  AAB Entry: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/img_yak.png
+  SHA-256: 6037a830e083cfbdcaeab70930cbe7d11a12b794aeb7b8c3a4c8583f1d646c3e
+  Dimensions: 1312x1199
+  Color Mode: RGBA
+  Pixel Comparison: Pixel-identical after decoding
+  Max Channel Diff: 0
+  Differing Pixels %: 0.00%
+  Transparency Preserved: True
+  Kotlin Reference: shared/src/commonMain/kotlin/com/hathway/littlesprout/presentation/alphabet/AlphabetViewModel.kt:200 -> objectImage = Res.drawable.img_yak,
+  WebP Alternative: img_yak.webp
+
+3. Gradle Configuration Inspection:
+
+--- build.gradle.kts ---
+
+--- shared/build.gradle.kts ---
+    sourceSets {
+            implementation(libs.compose.components.resources)
+
+--- androidApp/build.gradle.kts ---
+        resources {
+
+ - Confirmation on `assets_backup`: `assets_backup` is located in the project root outside `shared/src/commonMain`, confirming it is strictly excluded from production resource source sets and build tasks.

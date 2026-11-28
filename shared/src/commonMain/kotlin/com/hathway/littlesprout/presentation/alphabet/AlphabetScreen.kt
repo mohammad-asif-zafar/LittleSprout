@@ -51,17 +51,3 @@ fun AlphabetScreen(
         )
     }
 }
-
-
-
-/*
-AlphabetContent(
-currentItem = currentItem,
-isPreviousEnabled = currentIndex > 0,
-isNextEnabled = currentIndex < items.size - 1,
-isPlaying = isPlaying,
-onBackClick = onBackClick,
-onPreviousClick =  { viewModel.previousItem() ,
-onNextClick = onNextClick,
-onPlaySoundClick = { viewModel.nextItem() })
-}*/

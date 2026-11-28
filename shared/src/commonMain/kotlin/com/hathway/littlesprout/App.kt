@@ -163,6 +163,9 @@ fun App(appContainer: AppContainer? = null) {
                     is Screen.Birds -> currentScreen = Screen.Main
                     is Screen.Fruits -> currentScreen = Screen.Main
                     is Screen.Vehicle -> currentScreen = Screen.Main
+                    is Screen.BodyParts -> currentScreen = Screen.Main
+                    is Screen.Professionals -> currentScreen = Screen.Main
+                    is Screen.Dinosaurs -> currentScreen = Screen.Main
                     is Screen.Onboarding -> currentScreen = Screen.Main
                     else -> {}
                 }
@@ -251,6 +254,12 @@ fun App(appContainer: AppContainer? = null) {
                             currentScreen = Screen.Fruits
                         }, onVehicleClick = {
                             currentScreen = Screen.Vehicle
+                        }, onBodyPartsClick = {
+                            currentScreen = Screen.BodyParts
+                        }, onProfessionalsClick = {
+                            currentScreen = Screen.Professionals
+                        }, onDinosaursClick = {
+                            currentScreen = Screen.Dinosaurs
                         }, onBannerClick = {}, onGoalClick = {}, onLetsGoClick = {})
                     }
 
@@ -522,6 +531,99 @@ fun App(appContainer: AppContainer? = null) {
                             onHomeClick = { currentScreen = Screen.Main },
                             onPlaySoundClick = { audioFile ->
                                 viewModelVehicle.toggleAudioPlayback(
+                                    audioFile
+                                )
+                            })
+                    }
+
+                    is Screen.BodyParts -> {
+                        val viewModelBodyParts: CommonViewModel = viewModel {
+                            CommonViewModel(
+                                appContainer?.progressRepository, appContainer?.settingsRepository
+                            )
+                        }
+                        val items by viewModelBodyParts.bodyPartsList.collectAsState()
+                        val currentIndex by viewModelBodyParts.currentBodyPartsIndex.collectAsState()
+                        val isPlaying by viewModelBodyParts.isPlaying.collectAsState()
+
+                        LaunchedEffect(Unit) {
+                            viewModelBodyParts.playInitialAudio(CategoryConstants.BODY_PARTS)
+                        }
+
+                        CommonItemScreen(
+                            viewModel = viewModelBodyParts,
+                            category = CategoryConstants.BODY_PARTS,
+                            items = items,
+                            currentIndex = currentIndex,
+                            isPlaying = isPlaying,
+                            onPreviousClick = { viewModelBodyParts.previousItem(CategoryConstants.BODY_PARTS) },
+                            onNextClick = { viewModelBodyParts.nextItem(CategoryConstants.BODY_PARTS) },
+                            onBackClick = { currentScreen = Screen.Main },
+                            onHomeClick = { currentScreen = Screen.Main },
+                            onPlaySoundClick = { audioFile ->
+                                viewModelBodyParts.toggleAudioPlayback(
+                                    audioFile
+                                )
+                            })
+                    }
+
+                    is Screen.Professionals -> {
+                        val viewModelProfessionals: CommonViewModel = viewModel {
+                            CommonViewModel(
+                                appContainer?.progressRepository, appContainer?.settingsRepository
+                            )
+                        }
+                        val items by viewModelProfessionals.professionalsList.collectAsState()
+                        val currentIndex by viewModelProfessionals.currentProfessionalsIndex.collectAsState()
+                        val isPlaying by viewModelProfessionals.isPlaying.collectAsState()
+
+                        LaunchedEffect(Unit) {
+                            viewModelProfessionals.playInitialAudio(CategoryConstants.PROFESSIONALS)
+                        }
+
+                        CommonItemScreen(
+                            viewModel = viewModelProfessionals,
+                            category = CategoryConstants.PROFESSIONALS,
+                            items = items,
+                            currentIndex = currentIndex,
+                            isPlaying = isPlaying,
+                            onPreviousClick = { viewModelProfessionals.previousItem(CategoryConstants.PROFESSIONALS) },
+                            onNextClick = { viewModelProfessionals.nextItem(CategoryConstants.PROFESSIONALS) },
+                            onBackClick = { currentScreen = Screen.Main },
+                            onHomeClick = { currentScreen = Screen.Main },
+                            onPlaySoundClick = { audioFile ->
+                                viewModelProfessionals.toggleAudioPlayback(
+                                    audioFile
+                                )
+                            })
+                    }
+
+                    is Screen.Dinosaurs -> {
+                        val viewModelDinosaurs: CommonViewModel = viewModel {
+                            CommonViewModel(
+                                appContainer?.progressRepository, appContainer?.settingsRepository
+                            )
+                        }
+                        val items by viewModelDinosaurs.dinosaursList.collectAsState()
+                        val currentIndex by viewModelDinosaurs.currentDinosaursIndex.collectAsState()
+                        val isPlaying by viewModelDinosaurs.isPlaying.collectAsState()
+
+                        LaunchedEffect(Unit) {
+                            viewModelDinosaurs.playInitialAudio(CategoryConstants.DINOSAURS)
+                        }
+
+                        CommonItemScreen(
+                            viewModel = viewModelDinosaurs,
+                            category = CategoryConstants.DINOSAURS,
+                            items = items,
+                            currentIndex = currentIndex,
+                            isPlaying = isPlaying,
+                            onPreviousClick = { viewModelDinosaurs.previousItem(CategoryConstants.DINOSAURS) },
+                            onNextClick = { viewModelDinosaurs.nextItem(CategoryConstants.DINOSAURS) },
+                            onBackClick = { currentScreen = Screen.Main },
+                            onHomeClick = { currentScreen = Screen.Main },
+                            onPlaySoundClick = { audioFile ->
+                                viewModelDinosaurs.toggleAudioPlayback(
                                     audioFile
                                 )
                             })

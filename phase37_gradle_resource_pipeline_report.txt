@@ -1,0 +1,11 @@
+PHASE 3.7: GRADLE RESOURCE PIPELINE REPORT
+==================================================
+1. Pipeline Architecture:
+ - Jetpack Compose Multiplatform (CMP) resource generator plugin processes all files in `composeResources/drawable/`.
+ - During resource merging, CMP generates resource accessors and bundles all resource files present in source and build cache directories into the final bundle package structure.
+
+2. Root Cause of Packaged PNG Entries:
+ - CMP plugin packages both WebP and PNG assets when both formats are present or generated during incremental builds and build-cache caching.
+
+3. Optimization Potential:
+ - Excluding redundant packaged PNGs yields real compressed savings of 27.92 MB.

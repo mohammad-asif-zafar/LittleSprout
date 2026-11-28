@@ -14,7 +14,7 @@ import littlesprout.shared.generated.resources.*
 class DashboardViewModel(
     private val progressRepository: ProgressRepository? = null
 ) : ViewModel() {
-    private val allCategories = listOf(
+    private val progressCategories = listOf(
         DashboardItem(CategoryConstants.ANIMALS, Res.drawable.icon_animals),
         DashboardItem(CategoryConstants.ALPHABET, Res.drawable.img_alphabet),
         DashboardItem(CategoryConstants.NUMBERS, Res.drawable.img_number),
@@ -24,6 +24,12 @@ class DashboardViewModel(
         DashboardItem(CategoryConstants.BIRDS, Res.drawable.icon_birds),
         DashboardItem(CategoryConstants.FRUITS, Res.drawable.icon_fruits),
         DashboardItem(CategoryConstants.VEHICLE, Res.drawable.icon_vehicle)
+    )
+
+    private val allCategories = progressCategories + listOf(
+        DashboardItem(CategoryConstants.BODY_PARTS, Res.drawable.icon_bodyParts),
+        DashboardItem(CategoryConstants.PROFESSIONALS, Res.drawable.icon_professionals),
+        DashboardItem(CategoryConstants.DINOSAURS, Res.drawable.icon_dinosaurs)
     )
 
     private val _items = MutableStateFlow(allCategories)
@@ -40,7 +46,7 @@ class DashboardViewModel(
     }
 
     fun generateNewAdventure() {
-        _adventureItems.value = allCategories.shuffled().take(4)
+        _adventureItems.value = progressCategories.shuffled().take(4)
         _completedAdventureItems.value = emptySet()
     }
     

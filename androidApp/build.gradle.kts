@@ -49,25 +49,25 @@ android {
         // Version
         //
         // Local build:
-        //   versionCode = 1000008
-        //   versionName = 1.0.8
+        //   versionCode = 1000009
+        //   versionName = 1.0.9
         //
         // GitHub release:
         //   Values come from the Git tag.
         //
         // Example:
-        //   v1.0.8
+        //   v1.0.9
         //
         // becomes:
-        //   versionName = 1.0.8
-        //   versionCode = 1000008
+        //   versionName = 1.0.9
+        //   versionCode = 1000009
         // ----------------------------------------------------
 
         versionCode =
-            (System.getenv("ANDROID_VERSION_CODE") ?: "1000008").toInt()
+            (System.getenv("ANDROID_VERSION_CODE") ?: "1000009").toInt()
 
         versionName =
-            System.getenv("ANDROID_VERSION_NAME") ?: "1.0.8"
+            System.getenv("ANDROID_VERSION_NAME") ?: "1.0.9"
     }
 
     // ----------------------------------------------------------

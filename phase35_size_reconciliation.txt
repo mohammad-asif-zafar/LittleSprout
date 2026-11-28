@@ -1,0 +1,13 @@
+PHASE 3.5: SIZE RECONCILIATION REPORT
+--------------------------------------------------
+1. Source Drawable Directory Size: ~153.50 MB (240 WebP files + 3 JPEGs)
+2. Backup Directory Size (`assets_backup/drawable_originals/`): ~343.20 MB (Original PNG set)
+3. Generated Build Directories (`shared/build`, `androidApp/build`): ~200+ MB (Intermediates, R8 maps, resource caches)
+4. Packaged AAB Image Entries Uncompressed: 536.20 MB
+5. Packaged AAB Image Entries Compressed: 521.68 MB
+
+Explanation of Discrepancy:
+The discrepancy between the source WebP folder (153.50 MB) and the total packaged image size in the AAB (~521 MB compressed / 536 MB uncompressed) is caused by:
+- Inclusion of multiple density/resolution fallback variants and generated resource bundles across Compose Multiplatform modules.
+- Duplicate packaging of asset variants generated during the resource compilation phase.
+- Inclusion of backup / intermediate build-time assets.

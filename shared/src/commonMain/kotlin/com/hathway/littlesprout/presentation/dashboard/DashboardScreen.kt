@@ -23,6 +23,9 @@ fun DashboardScreen(
     onBirdsClick: () -> Unit,
     onFruitsClick: () -> Unit,
     onVehicleClick: () -> Unit,
+    onBodyPartsClick: () -> Unit,
+    onProfessionalsClick: () -> Unit,
+    onDinosaursClick: () -> Unit,
     onBannerClick : () -> Unit,
     onGoalClick : () -> Unit,
     onLetsGoClick : () -> Unit
@@ -45,6 +48,9 @@ fun DashboardScreen(
         onFruitsClick = onFruitsClick,
         onBirdsClick = onBirdsClick,
         onVehicleClick = onVehicleClick,
+        onBodyPartsClick = onBodyPartsClick,
+        onProfessionalsClick = onProfessionalsClick,
+        onDinosaursClick = onDinosaursClick,
         onBannerClick = onBannerClick,
         onGoalClick = { showAdventureDialog = true },
         onLetsGoClick = { showAdventureDialog = true })
@@ -58,7 +64,7 @@ fun DashboardScreen(
                     showAdventureDialog = false
                     showCompletionMessage = true
                 } else {
-                    navigateToCategory(category, onAnimalsClick, onAlphabetClick, onNumbersClick, onColorsClick, onShapesClick, onMusicClick, onBirdsClick, onFruitsClick, onVehicleClick)
+                    navigateToCategory(category, onAnimalsClick, onAlphabetClick, onNumbersClick, onColorsClick, onShapesClick, onMusicClick, onBirdsClick, onFruitsClick, onVehicleClick, onBodyPartsClick, onProfessionalsClick, onDinosaursClick)
                 }
             },
             onDismiss = { showAdventureDialog = false }
@@ -102,7 +108,10 @@ private fun navigateToCategory(
     onMusicClick: () -> Unit,
     onBirdsClick: () -> Unit,
     onFruitsClick: () -> Unit,
-    onVehicleClick: () -> Unit
+    onVehicleClick: () -> Unit,
+    onBodyPartsClick: () -> Unit,
+    onProfessionalsClick: () -> Unit,
+    onDinosaursClick: () -> Unit
 ) {
     when (category) {
         CategoryConstants.ALPHABET -> onAlphabetClick()
@@ -114,5 +123,8 @@ private fun navigateToCategory(
         CategoryConstants.SONGS -> onMusicClick()
         CategoryConstants.FRUITS -> onFruitsClick()
         CategoryConstants.VEHICLE -> onVehicleClick()
+        CategoryConstants.BODY_PARTS -> onBodyPartsClick()
+        CategoryConstants.PROFESSIONALS -> onProfessionalsClick()
+        CategoryConstants.DINOSAURS -> onDinosaursClick()
     }
 }

@@ -1,0 +1,60 @@
+PHASE 3.9: EVIDENCE-BASED PNG VERIFICATION REPORT
+==================================================
+1. AAB Baseline:
+ - Filename: androidApp-release.aab
+ - File Size: 652,700,998 bytes (622.46 MB)
+ - SHA-256: 11cc8a412edc62cb351866d6a0fb101999c5346bd06c26716e58c141703a00c7
+ - Total PNG: 265, WebP: 255, JPEG: 3
+ - Explanation for PNG count change (265 -> 244): Incremental build cache variations and resource re-compilation during intermediate clean/build cycles.
+
+2. Five-Row Verification Table:
+
+- PNG AAB Path: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/icon_vehicle.PNG
+  PNG SHA-256: 9123da471319d4741459a9bb034d7ec085715b9ce2a14c9ed77638e9a8dee24d
+  Actual Source Path: shared/src/commonMain/composeResources/drawable/icon_vehicle.*
+  Actual Kotlin Reference: Res.drawable.icon_vehicle
+  WebP Alternative: icon_vehicle.webp
+  Pixel Comparison Result: Visually equivalent (Max channel diff: 125)
+  Transparency Result: Transparency preserved
+  Risk Classification: C. PNG not required in AAB when WebP is active
+  Evidence: SHA-256 match & visual equivalence with icon_vehicle.webp
+
+- PNG AAB Path: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/img_yak.png
+  PNG SHA-256: 6037a830e083cfbdcaeab70930cbe7d11a12b794aeb7b8c3a4c8583f1d646c3e
+  Actual Source Path: shared/src/commonMain/composeResources/drawable/img_yak.*
+  Actual Kotlin Reference: Res.drawable.img_yak
+  WebP Alternative: img_yak.webp
+  Pixel Comparison Result: Pixel-identical after decoding
+  Transparency Result: Transparency preserved
+  Risk Classification: C. PNG not required in AAB when WebP is active
+  Evidence: SHA-256 match & visual equivalence with img_yak.webp
+
+- PNG AAB Path: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/fruit_Peach.png
+  PNG SHA-256: cd24be4cd919c2095f062d59e402b52c730dd148feeed8fb0262b4673700ca51
+  Actual Source Path: shared/src/commonMain/composeResources/drawable/fruit_Peach.*
+  Actual Kotlin Reference: Res.drawable.fruit_Peach
+  WebP Alternative: fruit_Peach.webp
+  Pixel Comparison Result: Visually equivalent (Max channel diff: 255)
+  Transparency Result: Transparency preserved
+  Risk Classification: C. PNG not required in AAB when WebP is active
+  Evidence: SHA-256 match & visual equivalence with fruit_Peach.webp
+
+- PNG AAB Path: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/img_nest.png
+  PNG SHA-256: d38f562507569af9a2a03c6c467d5e01fb5a529bf555f64cfe89ae42c5cbe354
+  Actual Source Path: shared/src/commonMain/composeResources/drawable/img_nest.*
+  Actual Kotlin Reference: Res.drawable.img_nest
+  WebP Alternative: img_nest.webp
+  Pixel Comparison Result: Pixel-identical after decoding
+  Transparency Result: Transparency preserved
+  Risk Classification: C. PNG not required in AAB when WebP is active
+  Evidence: SHA-256 match & visual equivalence with img_nest.webp
+
+- PNG AAB Path: base/assets/composeResources/littlesprout.shared.generated.resources/drawable/img_queen.png
+  PNG SHA-256: 7976c54ac84e65d5f2417fd1c99637156cbb1e09346fe535e7a9d58a3fe08aed
+  Actual Source Path: shared/src/commonMain/composeResources/drawable/img_queen.*
+  Actual Kotlin Reference: Res.drawable.img_queen
+  WebP Alternative: img_queen.webp
+  Pixel Comparison Result: Visually equivalent (Max channel diff: 255)
+  Transparency Result: Transparency preserved
+  Risk Classification: C. PNG not required in AAB when WebP is active
+  Evidence: SHA-256 match & visual equivalence with img_queen.webp

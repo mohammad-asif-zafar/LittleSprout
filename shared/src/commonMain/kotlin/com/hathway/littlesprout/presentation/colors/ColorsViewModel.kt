@@ -33,7 +33,12 @@ class ColorsViewModel(
             ColorItem("Orange", Res.drawable.img_color_orange, 0xFFFFA500, "audio_orange.mp3"),
             ColorItem("Pink", Res.drawable.img_color_pink, 0xFFFFC0CB, "audio_pink.mp3"),
             ColorItem("Brown", Res.drawable.img_color_brown, 0xFFA52A2A, "audio_brown.mp3"),
-            ColorItem("Black", Res.drawable.img_color_black, 0xFF000000, "audio_black.mp3")
+            ColorItem("Black", Res.drawable.img_color_black, 0xFF000000, "audio_black.mp3"),
+            ColorItem("Purple", Res.drawable.img_color_purple, 0xFF800080, "audio_purple.mp3"),
+            ColorItem("White", Res.drawable.img_color_white, 0xFFFFFFFF, "audio_white.mp3"),
+            ColorItem("Gray", Res.drawable.img_color_gray, 0xFF808080, "audio_gray.mp3"),
+            ColorItem("Cyan", Res.drawable.img_color_cyan, 0xFF00FFFF, "audio_cyan.mp3"),
+            ColorItem("Gold", Res.drawable.img_color_gold, 0xFFFFD700, "audio_gold.mp3")
         )
     )
     val colors = _colors.asStateFlow()
