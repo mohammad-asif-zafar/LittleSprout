@@ -26,7 +26,10 @@ import com.hathway.littlesprout.presentation.util.CategoryConstants
 import littlesprout.shared.generated.resources.Res
 import littlesprout.shared.generated.resources.icon_animals
 import littlesprout.shared.generated.resources.icon_birds
+import littlesprout.shared.generated.resources.icon_doctor
 import littlesprout.shared.generated.resources.icon_fruits
+import littlesprout.shared.generated.resources.icon_head
+import littlesprout.shared.generated.resources.icon_tyrannosaurus
 import littlesprout.shared.generated.resources.icon_vehicle
 import littlesprout.shared.generated.resources.img_alphabet
 import littlesprout.shared.generated.resources.img_colors
@@ -50,6 +53,9 @@ fun DashboardContent(
     onFruitsClick: () -> Unit,
     onBirdsClick: () -> Unit,
     onVehicleClick: () -> Unit,
+    onBodyPartsClick: () -> Unit,
+    onProfessionalsClick: () -> Unit,
+    onDinosaursClick: () -> Unit,
     onBannerClick: () -> Unit,
     onGoalClick: () -> Unit,
     onLetsGoClick: () -> Unit
@@ -111,6 +117,9 @@ fun DashboardContent(
                             CategoryConstants.SONGS -> onMusicClick()
                             CategoryConstants.FRUITS -> onFruitsClick()
                             CategoryConstants.VEHICLE -> onVehicleClick()
+                            CategoryConstants.BODY_PARTS -> onBodyPartsClick()
+                            CategoryConstants.PROFESSIONALS -> onProfessionalsClick()
+                            CategoryConstants.DINOSAURS -> onDinosaursClick()
                         }
                     }
                 }
@@ -225,7 +234,10 @@ fun DashboardScreenPreview() {
             DashboardItem(CategoryConstants.SONGS, Res.drawable.img_songs),
             DashboardItem(CategoryConstants.BIRDS, Res.drawable.icon_birds),
             DashboardItem(CategoryConstants.FRUITS, Res.drawable.icon_fruits),
-            DashboardItem(CategoryConstants.VEHICLE, Res.drawable.icon_vehicle)
+            DashboardItem(CategoryConstants.VEHICLE, Res.drawable.icon_vehicle),
+            DashboardItem(CategoryConstants.BODY_PARTS, Res.drawable.icon_head),
+            DashboardItem(CategoryConstants.PROFESSIONALS, Res.drawable.icon_doctor),
+            DashboardItem(CategoryConstants.DINOSAURS, Res.drawable.icon_tyrannosaurus)
         )
 
         DashboardContent(
@@ -238,9 +250,12 @@ fun DashboardScreenPreview() {
             onBirdsClick = { },
             onMusicClick = { },
             onFruitsClick = { },
+            onVehicleClick = {},
+            onBodyPartsClick = {},
+            onProfessionalsClick = {},
+            onDinosaursClick = {},
             onBannerClick = { },
             onGoalClick = { },
-            onVehicleClick = {},
             onLetsGoClick = {})
     }
 }

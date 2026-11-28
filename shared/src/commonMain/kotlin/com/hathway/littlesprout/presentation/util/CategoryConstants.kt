@@ -10,4 +10,7 @@ object CategoryConstants {
     const val BIRDS = "Birds"
     const val FRUITS = "Fruits"
     const val VEHICLE = "Vehicle"
+    const val BODY_PARTS = "BodyParts"
+    const val PROFESSIONALS = "Professionals"
+    const val DINOSAURS = "Dinosaurs"
 }

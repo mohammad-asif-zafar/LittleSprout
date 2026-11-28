@@ -885,14 +885,23 @@ class CommonViewModel(
     val birdList = _birdList.asStateFlow()
     val fruitsList = _fruitsList.asStateFlow()
     val vehicleList = _vehiclesList.asStateFlow()
+    val bodyPartsList = _bodyPartsList.asStateFlow()
+    val professionalsList = _professionalsList.asStateFlow()
+    val dinosaursList = _dinosaursList.asStateFlow()
 
     private val _currentBirdIndex = MutableStateFlow(0)
     private val _currentFruitIndex = MutableStateFlow(0)
     private val _currentVehicleIndex = MutableStateFlow(0)
+    private val _currentBodyPartsIndex = MutableStateFlow(0)
+    private val _currentProfessionalsIndex = MutableStateFlow(0)
+    private val _currentDinosaursIndex = MutableStateFlow(0)
 
     val currentBirdIndex = _currentBirdIndex.asStateFlow()
     val currentFruitIndex = _currentFruitIndex.asStateFlow()
     val currentVehicleIndex = _currentVehicleIndex.asStateFlow()
+    val currentBodyPartsIndex = _currentBodyPartsIndex.asStateFlow()
+    val currentProfessionalsIndex = _currentProfessionalsIndex.asStateFlow()
+    val currentDinosaursIndex = _currentDinosaursIndex.asStateFlow()
 
     private val _completedCategory = MutableStateFlow<String?>(null)
     val completedCategory = _completedCategory.asStateFlow()
@@ -905,6 +914,9 @@ class CommonViewModel(
         audioPlayer.preload(_birdList.value.mapNotNull { it.audio })
         audioPlayer.preload(_fruitsList.value.mapNotNull { it.audio })
         audioPlayer.preload(_vehiclesList.value.mapNotNull { it.audio })
+        audioPlayer.preload(_bodyPartsList.value.mapNotNull { it.audio })
+        audioPlayer.preload(_professionalsList.value.mapNotNull { it.audio })
+        audioPlayer.preload(_dinosaursList.value.mapNotNull { it.audio })
 
         audioPlayer.onPlaybackComplete {
             _isPlaying.value = false
@@ -930,6 +942,15 @@ class CommonViewModel(
             CategoryConstants.VEHICLE -> vehicleList.value.getOrNull(_currentVehicleIndex.value)
                 ?.let { it.audio to it.description }
 
+            CategoryConstants.BODY_PARTS -> bodyPartsList.value.getOrNull(_currentBodyPartsIndex.value)
+                ?.let { it.audio to it.description }
+
+            CategoryConstants.PROFESSIONALS -> professionalsList.value.getOrNull(_currentProfessionalsIndex.value)
+                ?.let { it.audio to it.description }
+
+            CategoryConstants.DINOSAURS -> dinosaursList.value.getOrNull(_currentDinosaursIndex.value)
+                ?.let { it.audio to it.description }
+
             else -> null
         } ?: (null to null)
 
@@ -944,14 +965,17 @@ class CommonViewModel(
         stopAudio()
         var completed = false
         when (category) {
-            CategoryConstants.BIRDS -> if (_currentBirdIndex.value < birdList.value.size - 1) _currentBirdIndex.value++ else completed =
-                true
+            CategoryConstants.BIRDS -> if (_currentBirdIndex.value < birdList.value.size - 1) _currentBirdIndex.value++ else completed = true
 
-            CategoryConstants.FRUITS -> if (_currentFruitIndex.value < fruitsList.value.size - 1) _currentFruitIndex.value++ else completed =
-                true
+            CategoryConstants.FRUITS -> if (_currentFruitIndex.value < fruitsList.value.size - 1) _currentFruitIndex.value++ else completed = true
 
-            CategoryConstants.VEHICLE -> if (_currentVehicleIndex.value < vehicleList.value.size - 1) _currentVehicleIndex.value++ else completed =
-                true
+            CategoryConstants.VEHICLE -> if (_currentVehicleIndex.value < vehicleList.value.size - 1) _currentVehicleIndex.value++ else completed = true
+
+            CategoryConstants.BODY_PARTS -> if (_currentBodyPartsIndex.value < bodyPartsList.value.size - 1) _currentBodyPartsIndex.value++ else completed = true
+
+            CategoryConstants.PROFESSIONALS -> if (_currentProfessionalsIndex.value < professionalsList.value.size - 1) _currentProfessionalsIndex.value++ else completed = true
+
+            CategoryConstants.DINOSAURS -> if (_currentDinosaursIndex.value < dinosaursList.value.size - 1) _currentDinosaursIndex.value++ else completed = true
         }
 
         if (completed) {
@@ -969,6 +993,9 @@ class CommonViewModel(
             CategoryConstants.BIRDS -> _currentBirdIndex.value = 0
             CategoryConstants.FRUITS -> _currentFruitIndex.value = 0
             CategoryConstants.VEHICLE -> _currentVehicleIndex.value = 0
+            CategoryConstants.BODY_PARTS -> _currentBodyPartsIndex.value = 0
+            CategoryConstants.PROFESSIONALS -> _currentProfessionalsIndex.value = 0
+            CategoryConstants.DINOSAURS -> _currentDinosaursIndex.value = 0
         }
         playCurrentItemAudio(category)
     }
@@ -980,6 +1007,9 @@ class CommonViewModel(
             CategoryConstants.BIRDS -> _currentBirdIndex.value = 0
             CategoryConstants.FRUITS -> _currentFruitIndex.value = 0
             CategoryConstants.VEHICLE -> _currentVehicleIndex.value = 0
+            CategoryConstants.BODY_PARTS -> _currentBodyPartsIndex.value = 0
+            CategoryConstants.PROFESSIONALS -> _currentProfessionalsIndex.value = 0
+            CategoryConstants.DINOSAURS -> _currentDinosaursIndex.value = 0
         }
     }
 
@@ -989,6 +1019,9 @@ class CommonViewModel(
             CategoryConstants.BIRDS -> if (_currentBirdIndex.value > 0) _currentBirdIndex.value--
             CategoryConstants.FRUITS -> if (_currentFruitIndex.value > 0) _currentFruitIndex.value--
             CategoryConstants.VEHICLE -> if (_currentVehicleIndex.value > 0) _currentVehicleIndex.value--
+            CategoryConstants.BODY_PARTS -> if (_currentBodyPartsIndex.value > 0) _currentBodyPartsIndex.value--
+            CategoryConstants.PROFESSIONALS -> if (_currentProfessionalsIndex.value > 0) _currentProfessionalsIndex.value--
+            CategoryConstants.DINOSAURS -> if (_currentDinosaursIndex.value > 0) _currentDinosaursIndex.value--
         }
         playCurrentItemAudio(category)
     }
