@@ -85,9 +85,9 @@ class AlphabetViewModel(
             AlphabetItem(
                 letter = "Ii",
                 letterImage = Res.drawable.ii,
-                objectImage = Res.drawable.img_igloo,
-                description = "I - Igloo",
-                audio = "audio_i_igloo.mp3"
+                objectImage = Res.drawable.icon_ice_cream,
+                description = "I - Ice Cream",
+                audio = "audio_i_ice_cream.mp3"
             ),
             AlphabetItem(
                 letter = "Jj",
