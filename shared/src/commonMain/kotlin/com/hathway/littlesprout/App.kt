@@ -168,6 +168,7 @@ fun App(appContainer: AppContainer? = null) {
                     is Screen.Dinosaurs -> currentScreen = Screen.Main
                     is Screen.Support -> currentScreen = Screen.ForParents
                     is Screen.SupportCheckout -> currentScreen = Screen.Support
+                    is Screen.SupportSuccess -> currentScreen = Screen.SupportCheckout
                     is Screen.Onboarding -> currentScreen = Screen.Main
                     else -> {}
                 }
@@ -313,10 +314,28 @@ fun App(appContainer: AppContainer? = null) {
                     }
 
                     is Screen.Support -> {
-                        val launcher = getLinkLauncher()
                         SupportScreen(
                             onBackClick = { currentScreen = Screen.ForParents },
-                            onSupportClick = { launcher.openUrl(Constants.WEBSITE_URL) }
+                            onSupportClick = { currentScreen = Screen.SupportCheckout }
+                        )
+                    }
+
+                    is Screen.SupportCheckout -> {
+                        SupportCheckoutScreen(
+                            onBackClick = { currentScreen = Screen.Support },
+                            onPaymentSuccess = { amount, method ->
+                                currentScreen = Screen.SupportSuccess
+                            }
+                        )
+                    }
+
+                    is Screen.SupportSuccess -> {
+                        SupportSuccessScreen(
+                            onBackClick = { currentScreen = Screen.SupportCheckout },
+                            onAwesomeClick = {
+                                selectedNavItem = NavItem.Home
+                                currentScreen = Screen.Main
+                            }
                         )
                     }
 
