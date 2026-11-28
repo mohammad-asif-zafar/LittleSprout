@@ -478,6 +478,127 @@ class CommonViewModel(
         )
     )
 
+    private val _bodyPartsList = MutableStateFlow(
+        listOf(
+            CommonItem(
+                letter = "1",
+                letterImage = Res.drawable.icon_head,
+                objectImage = Res.drawable.icon_head,
+                description = "Head",
+                audio = "audio_head.mp3"
+            ),
+            CommonItem(
+                letter = "2",
+                letterImage = Res.drawable.icon_hair,
+                objectImage = Res.drawable.icon_hair,
+                description = "Hair",
+                audio = "audio_hair.mp3"
+            ),
+            CommonItem(
+                letter = "3",
+                letterImage = Res.drawable.icon_face,
+                objectImage = Res.drawable.icon_face,
+                description = "Face",
+                audio = "audio_face.mp3"
+            ),
+            CommonItem(
+                letter = "4",
+                letterImage = Res.drawable.icon_forehead,
+                objectImage = Res.drawable.icon_forehead,
+                description = "Forehead",
+                audio = "audio_forehead.mp3"
+            ),
+            CommonItem(
+                letter = "5",
+                letterImage = Res.drawable.icon_eyebrow,
+                objectImage = Res.drawable.icon_eyebrow,
+                description = "Eyebrow",
+                audio = "audio_eyebrow.mp3"
+            )
+        )
+    )
+
+    private val _professionalsList = MutableStateFlow(
+        listOf(
+            CommonItem(
+                letter = "1",
+                letterImage = Res.drawable.icon_doctor,
+                objectImage = Res.drawable.icon_doctor,
+                description = "Doctor",
+                audio = "audio_doctor.mp3"
+            ),
+            CommonItem(
+                letter = "2",
+                letterImage = Res.drawable.icon_engineer,
+                objectImage = Res.drawable.icon_engineer,
+                description = "Engineer",
+                audio = "audio_engineer.mp3"
+            ),
+            CommonItem(
+                letter = "3",
+                letterImage = Res.drawable.icon_teacher,
+                objectImage = Res.drawable.icon_teacher,
+                description = "Teacher",
+                audio = "audio_teacher.mp3"
+            ),
+            CommonItem(
+                letter = "4",
+                letterImage = Res.drawable.icon_police,
+                objectImage = Res.drawable.icon_police,
+                description = "Police",
+                audio = "audio_police.mp3"
+            ),
+            CommonItem(
+                letter = "5",
+                letterImage = Res.drawable.icon_firefighter,
+                objectImage = Res.drawable.icon_firefighter,
+                description = "Firefighter",
+                audio = "audio_firefighter.mp3"
+            )
+        )
+    )
+
+    private val _dinosaursList = MutableStateFlow(
+        listOf(
+            CommonItem(
+                letter = "1",
+                letterImage = Res.drawable.icon_tyrannosaurus,
+                objectImage = Res.drawable.icon_tyrannosaurus,
+                description = "Tyrannosaurus",
+                audio = "audio_tyrannosaurus.mp3"
+            ),
+            CommonItem(
+                letter = "2",
+                letterImage = Res.drawable.icon_triceratops,
+                objectImage = Res.drawable.icon_triceratops,
+                description = "Triceratops",
+                audio = "audio_triceratops.mp3"
+            ),
+            CommonItem(
+                letter = "3",
+                letterImage = Res.drawable.icon_stegosaurus,
+                objectImage = Res.drawable.icon_stegosaurus,
+                description = "Stegosaurus",
+                audio = "audio_stegosaurus.mp3"
+            ),
+            CommonItem(
+                letter = "4",
+                letterImage = Res.drawable.icon_velociraptor,
+                objectImage = Res.drawable.icon_velociraptor,
+                description = "Velociraptor",
+                audio = "audio_velociraptor.mp3"
+            ),
+            CommonItem(
+                letter = "5",
+                letterImage = Res.drawable.icon_brachiosaurus,
+                objectImage = Res.drawable.icon_brachiosaurus,
+                description = "Brachiosaurus",
+                audio = "audio_brachiosaurus.mp3"
+            )
+        )
+    )
+
+
 
     private val _vehiclesList = MutableStateFlow(
         listOf(
@@ -754,451 +875,6 @@ class CommonViewModel(
             )
         )
     )
-
-  /*  private val _dinosaursList = MutableStateFlow(
-        listOf(
-            CommonItem(
-                letter = "1",
-                letterImage = Res.drawable.dinosaur_tyrannosaurus_rex,
-                objectImage = Res.drawable.dinosaur_tyrannosaurus_rex,
-                description = "Tyrannosaurus Rex",
-                audio = "audio_tyrannosaurus_rex.mp3"
-            ),
-            CommonItem(
-                letter = "2",
-                letterImage = Res.drawable.dinosaur_triceratops,
-                objectImage = Res.drawable.dinosaur_triceratops,
-                description = "Triceratops",
-                audio = "audio_triceratops.mp3"
-            ),
-            CommonItem(
-                letter = "3",
-                letterImage = Res.drawable.dinosaur_stegosaurus,
-                objectImage = Res.drawable.dinosaur_stegosaurus,
-                description = "Stegosaurus",
-                audio = "audio_stegosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "4",
-                letterImage = Res.drawable.dinosaur_velociraptor,
-                objectImage = Res.drawable.dinosaur_velociraptor,
-                description = "Velociraptor",
-                audio = "audio_velociraptor.mp3"
-            ),
-            CommonItem(
-                letter = "5",
-                letterImage = Res.drawable.dinosaur_brachiosaurus,
-                objectImage = Res.drawable.dinosaur_brachiosaurus,
-                description = "Brachiosaurus",
-                audio = "audio_brachiosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "6",
-                letterImage = Res.drawable.dinosaur_ankylosaurus,
-                objectImage = Res.drawable.dinosaur_ankylosaurus,
-                description = "Ankylosaurus",
-                audio = "audio_ankylosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "7",
-                letterImage = Res.drawable.dinosaur_spinosaurus,
-                objectImage = Res.drawable.dinosaur_spinosaurus,
-                description = "Spinosaurus",
-                audio = "audio_spinosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "8",
-                letterImage = Res.drawable.dinosaur_diplodocus,
-                objectImage = Res.drawable.dinosaur_diplodocus,
-                description = "Diplodocus",
-                audio = "audio_diplodocus.mp3"
-            ),
-            CommonItem(
-                letter = "9",
-                letterImage = Res.drawable.dinosaur_allosaurus,
-                objectImage = Res.drawable.dinosaur_allosaurus,
-                description = "Allosaurus",
-                audio = "audio_allosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "10",
-                letterImage = Res.drawable.dinosaur_parasaurolophus,
-                objectImage = Res.drawable.dinosaur_parasaurolophus,
-                description = "Parasaurolophus",
-                audio = "audio_parasaurolophus.mp3"
-            ),
-            CommonItem(
-                letter = "11",
-                letterImage = Res.drawable.dinosaur_pteranodon,
-                objectImage = Res.drawable.dinosaur_pteranodon,
-                description = "Pteranodon",
-                audio = "audio_pteranodon.mp3"
-            ),
-            CommonItem(
-                letter = "12",
-                letterImage = Res.drawable.dinosaur_pterodactyl,
-                objectImage = Res.drawable.dinosaur_pterodactyl,
-                description = "Pterodactyl",
-                audio = "audio_pterodactyl.mp3"
-            ),
-            CommonItem(
-                letter = "13",
-                letterImage = Res.drawable.dinosaur_brontosaurus,
-                objectImage = Res.drawable.dinosaur_brontosaurus,
-                description = "Brontosaurus",
-                audio = "audio_brontosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "14",
-                letterImage = Res.drawable.dinosaur_iguanodon,
-                objectImage = Res.drawable.dinosaur_iguanodon,
-                description = "Iguanodon",
-                audio = "audio_iguanodon.mp3"
-            ),
-            CommonItem(
-                letter = "15",
-                letterImage = Res.drawable.dinosaur_pachycephalosaurus,
-                objectImage = Res.drawable.dinosaur_pachycephalosaurus,
-                description = "Pachycephalosaurus",
-                audio = "audio_pachycephalosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "16",
-                letterImage = Res.drawable.dinosaur_carnotaurus,
-                objectImage = Res.drawable.dinosaur_carnotaurus,
-                description = "Carnotaurus",
-                audio = "audio_carnotaurus.mp3"
-            ),
-            CommonItem(
-                letter = "17",
-                letterImage = Res.drawable.dinosaur_dilophosaurus,
-                objectImage = Res.drawable.dinosaur_dilophosaurus,
-                description = "Dilophosaurus",
-                audio = "audio_dilophosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "18",
-                letterImage = Res.drawable.dinosaur_gallimimus,
-                objectImage = Res.drawable.dinosaur_gallimimus,
-                description = "Gallimimus",
-                audio = "audio_gallimimus.mp3"
-            ),
-            CommonItem(
-                letter = "19",
-                letterImage = Res.drawable.dinosaur_compy,
-                objectImage = Res.drawable.dinosaur_compy,
-                description = "Compsognathus",
-                audio = "audio_compsognathus.mp3"
-            ),
-            CommonItem(
-                letter = "20",
-                letterImage = Res.drawable.dinosaur_plesiosaurus,
-                objectImage = Res.drawable.dinosaur_plesiosaurus,
-                description = "Plesiosaurus",
-                audio = "audio_plesiosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "21",
-                letterImage = Res.drawable.dinosaur_mosasaurus,
-                objectImage = Res.drawable.dinosaur_mosasaurus,
-                description = "Mosasaurus",
-                audio = "audio_mosasaurus.mp3"
-            ),
-            CommonItem(
-                letter = "22",
-                letterImage = Res.drawable.dinosaur_argentinosaurus,
-                objectImage = Res.drawable.dinosaur_argentinosaurus,
-                description = "Argentinosaurus",
-                audio = "audio_argentinosaurus.mp3"
-            ),
-            CommonItem(
-                letter = "23",
-                letterImage = Res.drawable.dinosaur_archaeopteryx,
-                objectImage = Res.drawable.dinosaur_archaeopteryx,
-                description = "Archaeopteryx",
-                audio = "audio_archaeopteryx.mp3"
-            ),
-            CommonItem(
-                letter = "24",
-                letterImage = Res.drawable.dinosaur_oviraptor,
-                objectImage = Res.drawable.dinosaur_oviraptor,
-                description = "Oviraptor",
-                audio = "audio_oviraptor.mp3"
-            ),
-            CommonItem(
-                letter = "25",
-                letterImage = Res.drawable.dinosaur_therizinosaurus,
-                objectImage = Res.drawable.dinosaur_therizinosaurus,
-                description = "Therizinosaurus",
-                audio = "audio_therizinosaurus.mp3"
-            )
-        )
-    )*/
-
-   /* private val _bodyPartsList = MutableStateFlow(
-        listOf(
-            CommonItem(
-                letter = "1",
-                letterImage = Res.drawable.body_head,
-                objectImage = Res.drawable.body_head,
-                description = "Head",
-                audio = "audio_head.mp3"
-            ),
-            CommonItem(
-                letter = "2",
-                letterImage = Res.drawable.body_hair,
-                objectImage = Res.drawable.body_hair,
-                description = "Hair",
-                audio = "audio_hair.mp3"
-            ),
-            CommonItem(
-                letter = "3",
-                letterImage = Res.drawable.body_face,
-                objectImage = Res.drawable.body_face,
-                description = "Face",
-                audio = "audio_face.mp3"
-            ),
-            CommonItem(
-                letter = "4",
-                letterImage = Res.drawable.body_forehead,
-                objectImage = Res.drawable.body_forehead,
-                description = "Forehead",
-                audio = "audio_forehead.mp3"
-            ),
-            CommonItem(
-                letter = "5",
-                letterImage = Res.drawable.body_eyebrow,
-                objectImage = Res.drawable.body_eyebrow,
-                description = "Eyebrow",
-                audio = "audio_eyebrow.mp3"
-            ),
-            CommonItem(
-                letter = "6",
-                letterImage = Res.drawable.body_eye,
-                objectImage = Res.drawable.body_eye,
-                description = "Eye",
-                audio = "audio_eye.mp3"
-            ),
-            CommonItem(
-                letter = "7",
-                letterImage = Res.drawable.body_eyelash,
-                objectImage = Res.drawable.body_eyelash,
-                description = "Eyelash",
-                audio = "audio_eyelash.mp3"
-            ),
-            CommonItem(
-                letter = "8",
-                letterImage = Res.drawable.body_ear,
-                objectImage = Res.drawable.body_ear,
-                description = "Ear",
-                audio = "audio_ear.mp3"
-            ),
-            CommonItem(
-                letter = "9",
-                letterImage = Res.drawable.body_nose,
-                objectImage = Res.drawable.body_nose,
-                description = "Nose",
-                audio = "audio_nose.mp3"
-            ),
-            CommonItem(
-                letter = "10",
-                letterImage = Res.drawable.body_cheek,
-                objectImage = Res.drawable.body_cheek,
-                description = "Cheek",
-                audio = "audio_cheek.mp3"
-            ),
-            CommonItem(
-                letter = "11",
-                letterImage = Res.drawable.body_mouth,
-                objectImage = Res.drawable.body_mouth,
-                description = "Mouth",
-                audio = "audio_mouth.mp3"
-            ),
-            CommonItem(
-                letter = "12",
-                letterImage = Res.drawable.body_lips,
-                objectImage = Res.drawable.body_lips,
-                description = "Lips",
-                audio = "audio_lips.mp3"
-            ),
-            CommonItem(
-                letter = "13",
-                letterImage = Res.drawable.body_teeth,
-                objectImage = Res.drawable.body_teeth,
-                description = "Teeth",
-                audio = "audio_teeth.mp3"
-            ),
-            CommonItem(
-                letter = "14",
-                letterImage = Res.drawable.body_tongue,
-                objectImage = Res.drawable.body_tongue,
-                description = "Tongue",
-                audio = "audio_tongue.mp3"
-            ),
-            CommonItem(
-                letter = "15",
-                letterImage = Res.drawable.body_chin,
-                objectImage = Res.drawable.body_chin,
-                description = "Chin",
-                audio = "audio_chin.mp3"
-            ),
-            CommonItem(
-                letter = "16",
-                letterImage = Res.drawable.body_neck,
-                objectImage = Res.drawable.body_neck,
-                description = "Neck",
-                audio = "audio_neck.mp3"
-            ),
-            CommonItem(
-                letter = "17",
-                letterImage = Res.drawable.body_shoulder,
-                objectImage = Res.drawable.body_shoulder,
-                description = "Shoulder",
-                audio = "audio_shoulder.mp3"
-            ),
-            CommonItem(
-                letter = "18",
-                letterImage = Res.drawable.body_chest,
-                objectImage = Res.drawable.body_chest,
-                description = "Chest",
-                audio = "audio_chest.mp3"
-            ),
-            CommonItem(
-                letter = "19",
-                letterImage = Res.drawable.body_arm,
-                objectImage = Res.drawable.body_arm,
-                description = "Arm",
-                audio = "audio_arm.mp3"
-            ),
-            CommonItem(
-                letter = "20",
-                letterImage = Res.drawable.body_elbow,
-                objectImage = Res.drawable.body_elbow,
-                description = "Elbow",
-                audio = "audio_elbow.mp3"
-            ),
-            CommonItem(
-                letter = "21",
-                letterImage = Res.drawable.body_wrist,
-                objectImage = Res.drawable.body_wrist,
-                description = "Wrist",
-                audio = "audio_wrist.mp3"
-            ),
-            CommonItem(
-                letter = "22",
-                letterImage = Res.drawable.body_hand,
-                objectImage = Res.drawable.body_hand,
-                description = "Hand",
-                audio = "audio_hand.mp3"
-            ),
-            CommonItem(
-                letter = "23",
-                letterImage = Res.drawable.body_palm,
-                objectImage = Res.drawable.body_palm,
-                description = "Palm",
-                audio = "audio_palm.mp3"
-            ),
-            CommonItem(
-                letter = "24",
-                letterImage = Res.drawable.body_thumb,
-                objectImage = Res.drawable.body_thumb,
-                description = "Thumb",
-                audio = "audio_thumb.mp3"
-            ),
-            CommonItem(
-                letter = "25",
-                letterImage = Res.drawable.body_finger,
-                objectImage = Res.drawable.body_finger,
-                description = "Finger",
-                audio = "audio_finger.mp3"
-            ),
-            CommonItem(
-                letter = "26",
-                letterImage = Res.drawable.body_nail,
-                objectImage = Res.drawable.body_nail,
-                description = "Nail",
-                audio = "audio_nail.mp3"
-            ),
-            CommonItem(
-                letter = "27",
-                letterImage = Res.drawable.body_stomach,
-                objectImage = Res.drawable.body_stomach,
-                description = "Stomach",
-                audio = "audio_stomach.mp3"
-            ),
-            CommonItem(
-                letter = "28",
-                letterImage = Res.drawable.body_back,
-                objectImage = Res.drawable.body_back,
-                description = "Back",
-                audio = "audio_back.mp3"
-            ),
-            CommonItem(
-                letter = "29",
-                letterImage = Res.drawable.body_waist,
-                objectImage = Res.drawable.body_waist,
-                description = "Waist",
-                audio = "audio_waist.mp3"
-            ),
-            CommonItem(
-                letter = "30",
-                letterImage = Res.drawable.body_hip,
-                objectImage = Res.drawable.body_hip,
-                description = "Hip",
-                audio = "audio_hip.mp3"
-            ),
-            CommonItem(
-                letter = "31",
-                letterImage = Res.drawable.body_leg,
-                objectImage = Res.drawable.body_leg,
-                description = "Leg",
-                audio = "audio_leg.mp3"
-            ),
-            CommonItem(
-                letter = "32",
-                letterImage = Res.drawable.body_thigh,
-                objectImage = Res.drawable.body_thigh,
-                description = "Thigh",
-                audio = "audio_thigh.mp3"
-            ),
-            CommonItem(
-                letter = "33",
-                letterImage = Res.drawable.body_knee,
-                objectImage = Res.drawable.body_knee,
-                description = "Knee",
-                audio = "audio_knee.mp3"
-            ),
-            CommonItem(
-                letter = "34",
-                letterImage = Res.drawable.body_ankle,
-                objectImage = Res.drawable.body_ankle,
-                description = "Ankle",
-                audio = "audio_ankle.mp3"
-            ),
-            CommonItem(
-                letter = "35",
-                letterImage = Res.drawable.body_foot,
-                objectImage = Res.drawable.body_foot,
-                description = "Foot",
-                audio = "audio_foot.mp3"
-            ),
-            CommonItem(
-                letter = "36",
-                letterImage = Res.drawable.body_heel,
-                objectImage = Res.drawable.body_heel,
-                description = "Heel",
-                audio = "audio_heel.mp3"
-            ),
-            CommonItem(
-                letter = "37",
-                letterImage = Res.drawable.body_toe,
-                objectImage = Res.drawable.body_toe,
-                description = "Toe",
-                audio = "audio_toe.mp3"
-            )
-        )
-    )*/
-
 
     private val audioPlayer = injectedAudioPlayer ?: getAudioPlayer()
     private var playbackJob: Job? = null
